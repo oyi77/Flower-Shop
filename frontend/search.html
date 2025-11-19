@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>Search Results - Fairy Garden</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Jacquarda+Bastarda+9&family=Metal&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/pages/search.css">
+  
+  <!-- Core Scripts -->
+  <script src="/assets/js/core/scriptLoader.js"></script>
+  <script src="/assets/js/core/pageLoader.js"></script>
+  <script src="/assets/js/utils/navigation.js"></script>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <div id="header-container"></div>
+  <div id="auth-container"></div>
+
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <section class="search-section">
+    <form class="search-bar-container" id="searchForm" onsubmit="event.preventDefault(); event.stopPropagation(); return false;" action="/search.html" method="get">
+      <input type="text" id="searchInput" name="q" placeholder="Search..." autocomplete="off">
+      <button type="button" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
+    <h2 id="searchTitle">XX RESULTS FOR...</h2>
+    <div id="searchGrid" class="products-grid"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p><b>YOU CAN FIND US ON</b></p>
+    <p><i class="fa-brands fa-instagram"></i> @fairygarden &nbsp;&nbsp;
+       <i class="fa-regular fa-envelope"></i> fairygarden@gmail.com</p>
+  </footer>
+
+<div id="auth-container"></div>
+
+<!-- Modal loading handled by PageLoader -->
+  <script src="assets/js/pages/search.js"></script>
+    <!-- API Integration Scripts -->
+  <script src="assets/js/utils/storage.js"></script>
+  <script src="assets/js/env-loader.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api/client.js"></script>
+  <script src="assets/js/utils/errorHandler.js"></script>
+  <script src="assets/js/services/authService.js"></script>
+  <script src="assets/js/services/productService.js"></script>
+  <script src="assets/js/services/cartService.js"></script>
+  <script src="assets/js/services/orderService.js"></script>
+  <script src="assets/js/services/categoryService.js"></script>
+  <script src="assets/js/services/paymentService.js"></script>
+  <script src="assets/js/services/adminService.js"></script>
+  
+  <!-- Page Scripts -->
+</body>
+</html>

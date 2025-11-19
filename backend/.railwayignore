@@ -1,0 +1,12 @@
+node_modules/
+logs/
+*.log
+.env
+.env.local
+.railway/
+railway.toml
+data/
+*.sql
+test-db-products.sql
+fairy_garden_dump.sql
+

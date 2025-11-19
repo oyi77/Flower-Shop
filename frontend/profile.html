@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1440">
+  <title>My Account - Fairy Garden</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Metal&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Core Scripts -->
+  <script src="/assets/js/core/scriptLoader.js"></script>
+  <script src="/assets/js/core/pageLoader.js"></script>
+  <script src="/assets/js/utils/navigation.js"></script>
+  
+  <link rel="stylesheet" href="assets/css/pages/profile.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  <div id="auth-container"></div>
+
+  <section class="profile-container">
+    <h2 id="greeting">Hi, User!</h2>
+
+    <div class="profile-grid">
+      <!-- LEFT: RECENT ORDERS -->
+      <div class="recent-orders">
+        <h3>Recent Orders</h3>
+        <div id="ordersList"></div>
+      </div>
+
+      <!-- RIGHT: ACCOUNT DETAILS -->
+      <div class="account-info">
+        <div class="account-box">
+          <h4>Account Details</h4>
+          <div class="row">
+            <div>
+              <label>Nama Depan</label>
+              <input type="text" id="firstName" readonly>
+            </div>
+            <div>
+              <label>Nama Belakang</label>
+              <input type="text" id="lastName" readonly>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Email</label>
+              <input type="text" id="email" readonly>
+            </div>
+            <div>
+              <label>Nomor Telepon</label>
+              <input type="text" id="phone" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </section>
+
+  <footer>
+    <p><b>YOU CAN FIND US ON</b></p>
+    <p><i class="fa-brands fa-instagram"></i> @fairygarden &nbsp;&nbsp;
+       <i class="fa-regular fa-envelope"></i> fairygarden@gmail.com</p>
+  </footer>
+
+ <!-- === Profile Script === -->
+<script>
+  // Wait for authGuard to be available
+  (function() {
+    function initProfile() {
+      // Check authentication using AuthGuard
+      if (!window.authGuard || !window.authGuard.requireAuth('/profile.html', true)) {
+        // Page blocked - hide content and show login modal
+        const profileContainer = document.querySelector('.profile-container');
+        if (profileContainer) {
+          profileContainer.style.display = 'none';
+        }
+        
+        // Show message
+        const body = document.body;
+        const messageDiv = document.createElement('div');
+        messageDiv.style.cssText = 'text-align: center; padding: 60px 20px; min-height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center;';
+        messageDiv.innerHTML = '<h2 style="margin-bottom: 20px;">Silakan Login</h2><p style="color: #666; margin-bottom: 30px;">Silakan login untuk mengakses halaman profil Anda.</p>';
+        body.insertBefore(messageDiv, body.firstChild);
+        
+        // Wait a bit for modal to load, then try to open it
+        setTimeout(() => {
+          if (window.authGuard) {
+            window.authGuard.openLoginModal();
+          }
+        }, 500);
+        return; // Block page execution
+      }
+
+      // User is authenticated - load profile data
+      const user = Storage?.get ? Storage.get('user') : JSON.parse(localStorage.getItem('user') || 'null');
+      const userData = JSON.parse(localStorage.getItem("userData") || 'null');
+      
+      // Use API user data if available, fallback to localStorage userData
+      const profileUser = user || userData;
+      
+      if (profileUser) {
+        const greeting = document.getElementById("greeting");
+        const firstName = document.getElementById("firstName");
+        const lastName = document.getElementById("lastName");
+        const email = document.getElementById("email");
+        const phone = document.getElementById("phone");
+        
+        if (greeting) {
+          const fullName = profileUser.name || 
+                          (profileUser.first_name && profileUser.last_name ? `${profileUser.first_name} ${profileUser.last_name}` : null) ||
+                          (profileUser.firstName && profileUser.lastName ? `${profileUser.firstName} ${profileUser.lastName}` : null) ||
+                          'User';
+          greeting.textContent = `Hi, ${fullName}!`;
+        }
+        if (firstName) firstName.value = profileUser.first_name || profileUser.firstName || '';
+        if (lastName) lastName.value = profileUser.last_name || profileUser.lastName || '';
+        if (email) email.value = profileUser.email || '';
+        if (phone) phone.value = profileUser.phone_number || profileUser.phone || '';
+      }
+
+      // Load orders (from API if available, otherwise localStorage)
+      loadOrders(profileUser);
+
+      // Logout handler
+      const logoutBtn = document.getElementById("logoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          // Clear all auth data
+          if (Storage?.remove) {
+            Storage.remove("isLoggedIn");
+            Storage.remove("userRole");
+            Storage.remove("user");
+            Storage.remove("token");
+          } else {
+            localStorage.removeItem("isLoggedIn");
+            localStorage.removeItem("userRole");
+            localStorage.removeItem("user");
+            localStorage.removeItem("token");
+          }
+          if (window.toast) {
+            window.toast.success("Logout berhasil!");
+          }
+          window.location.href = "index.html";
+        });
+      }
+    }
+
+    function loadOrders(user) {
+      if (!user) return;
+      
+      const orderContainer = document.getElementById("ordersList");
+      if (!orderContainer) return;
+
+      // Try to load orders from API first
+      if (typeof orderService !== 'undefined' && orderService && typeof orderService.getUserOrders === 'function') {
+        orderService.getUserOrders()
+          .then(response => {
+            const orders = response.data || response.items || response || [];
+            renderOrders(orders, orderContainer);
+          })
+          .catch(error => {
+            console.error('❌ Error loading orders from API:', error);
+            // Handle auth errors
+            if (window.authGuard && window.authGuard.handleAuthError(error, '/profile.html')) {
+              return; // Auth error handled
+            }
+            // Fallback to localStorage
+            const allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+            const userEmail = user.email;
+            const userOrders = allOrders.filter(o => o.userEmail === userEmail);
+            renderOrders(userOrders, orderContainer);
+          });
+      } else {
+        // Fallback to localStorage
+        const allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+        const userEmail = user.email;
+        const userOrders = allOrders.filter(o => o.userEmail === userEmail);
+        renderOrders(userOrders, orderContainer);
+      }
+    }
+
+    function renderOrders(orders, orderContainer) {
+      if (!orderContainer) return;
+      
+      orderContainer.innerHTML = "";
+
+      if (!orders || orders.length === 0) {
+        orderContainer.innerHTML = `
+          <div class="empty-orders">
+            <i class="fa-solid fa-box-open"></i>
+            <p>Belum ada pesanan 🌸</p>
+          </div>
+        `;
+        return;
+      }
+
+      orders.forEach(order => {
+        const div = document.createElement("div");
+        div.classList.add("order-item");
+        const status = order.status || "Diproses";
+        const statusClass = status.toLowerCase().replace(/\s+/g, '');
+        div.innerHTML = `
+  <div class="order-left">
+          <img src="${order.img || order.image_url || ''}" alt="${order.name || order.product_name || 'Order'}" class="order-thumb" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23f0f0f0\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%23999\' font-family=\'sans-serif\' font-size=\'12\'%3ENo Image%3C/text%3E%3C/svg%3E'">
+    <div class="order-info">
+            <b>${order.name || order.product_name || 'Order'}</b>
+      <p>
+              <strong>Delivery:</strong> ${order.delivery_option || order.deliveryOption || 'N/A'} - ${order.delivery_date || order.deliveryDate || 'N/A'} ${order.delivery_time || order.deliveryTime || ''}<br>
+              <strong>Address:</strong> ${order.shipping_address || order.address || 'N/A'}, ${order.shipping_province || order.province || 'N/A'} ${order.shipping_postal_code || order.postalCode || ''}<br>
+              <strong>Phone:</strong> ${order.shipping_phone || order.phone || order.senderPhone || 'N/A'}<br>
+              ${order.order_note || order.orderNote ? `<strong>Note:</strong> ${order.order_note || order.orderNote}<br>` : ''}
+            </p>
+            <span class="order-status ${statusClass}">${status}</span>
+    </div>
+  </div>
+        <div class="order-price">${order.total_amount || order.totalAmount || order.totalPrice || order.price || 'Rp. 0'}</div>
+`;
+        orderContainer.appendChild(div);
+      });
+    }
+
+    // Wait for authGuard to be available
+    if (window.authGuard) {
+      initProfile();
+    } else {
+      // Wait for authGuard to load
+      let attempts = 0;
+      const checkAuthGuard = setInterval(() => {
+        attempts++;
+        if (window.authGuard) {
+          clearInterval(checkAuthGuard);
+          initProfile();
+        } else if (attempts > 50) {
+          clearInterval(checkAuthGuard);
+          console.error('❌ AuthGuard not available after waiting');
+          // Fallback: check localStorage directly
+          const user = JSON.parse(localStorage.getItem("userData") || 'null');
+          const isLoggedIn = localStorage.getItem("isLoggedIn");
+          if (!isLoggedIn || !user) {
+            if (window.toast) {
+              window.toast.warning("Silakan login terlebih dahulu.");
+            }
+            window.location.href = "index.html";
+          } else {
+            initProfile();
+          }
+        }
+      }, 100);
+    }
+  })();
+</script>
+<!-- Header and modal loaded by PageLoader -->

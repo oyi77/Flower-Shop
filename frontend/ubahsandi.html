@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1440" />
+  <title>Ubah Sandi – Fairy Garden</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Jacquarda+Bastarda+9&family=Metal&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-wrap">
+  <div class="auth-card">
+    <h1 class="brand-small">Fairy Garden</h1>
+    <h2 class="auth-title">Ubah Sandi</h2>
+    <p class="auth-desc">Kami akan mengirim email untuk ubah sandi.</p>
+
+    <form class="form" id="resetForm">
+      <label>Email</label>
+      <input type="email" placeholder="email@gmail.com" required>
+      <div class="row-2">
+        <button class="btn-pink full" type="submit" style="flex:1">KIRIM</button>
+        <a class="btn-gray full center" href="login.html" style="flex:1;display:flex;align-items:center;justify-content:center">BATAL</a>
+      </div>
+    </form>
+
+    <p class="center" style="margin-top:12px">Belum Memiliki Akun? <a href="signup.html">Sign Up Di Sini</a></p>
+  </div>
+    <!-- API Integration Scripts -->
+  <script src="assets/js/utils/storage.js"></script>
+  <script src="assets/js/env-loader.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api/client.js"></script>
+  <script src="assets/js/utils/errorHandler.js"></script>
+  <script src="assets/js/services/authService.js"></script>
+  <script src="assets/js/services/productService.js"></script>
+  <script src="assets/js/services/cartService.js"></script>
+  <script src="assets/js/services/orderService.js"></script>
+  <script src="assets/js/services/categoryService.js"></script>
+  <script src="assets/js/services/paymentService.js"></script>
+  <script src="assets/js/services/adminService.js"></script>
+  
+  <!-- Page Scripts -->
+<script src="assets/js/pages/script.js"></script>
+</body>
+</html>

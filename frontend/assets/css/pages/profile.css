@@ -1,0 +1,265 @@
+/* Profile Page - Modern UI */
+.profile-container {
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.profile-container h2 {
+  font-family: 'Metal', serif;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: var(--text);
+  text-align: center;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+/* Recent Orders Section */
+.recent-orders {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.recent-orders h3 {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  color: var(--text);
+  font-weight: 600;
+  border-bottom: 2px solid var(--pink);
+  padding-bottom: 10px;
+}
+
+#ordersList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.order-item:hover {
+  border-color: var(--pink);
+  box-shadow: 0 4px 12px rgba(244, 166, 181, 0.2);
+}
+
+.order-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.order-thumb {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--soft);
+  border: 2px solid #fff;
+}
+
+.order-info {
+  flex: 1;
+}
+
+.order-info b {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.order-info p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+.order-info .order-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.order-status.diproses {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.order-status.dikirim {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.order-status.selesai {
+  background: #d4edda;
+  color: #155724;
+}
+
+.order-price {
+  font-weight: 700;
+  color: var(--text);
+  min-width: 120px;
+  text-align: right;
+  font-size: 1.2rem;
+}
+
+.empty-orders {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.empty-orders i {
+  font-size: 4rem;
+  color: var(--pink);
+  margin-bottom: 20px;
+}
+
+.empty-orders p {
+  font-size: 1.2rem;
+}
+
+/* Account Info Section */
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.account-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.account-box h4 {
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: var(--text);
+  border-bottom: 2px solid var(--pink);
+  padding-bottom: 10px;
+}
+
+.account-box .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.account-box .row.full {
+  grid-template-columns: 1fr;
+}
+
+.account-box label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #666;
+}
+
+.account-box input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: #f9f9f9;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.account-box input:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: #fff;
+}
+
+.account-box input[readonly] {
+  cursor: not-allowed;
+  color: #666;
+}
+
+/* Logout Button */
+.logout-btn {
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  align-self: center;
+  margin-top: 30px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(244, 166, 181, 0.3);
+}
+
+.logout-btn:hover {
+  background: #e48b9d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(244, 166, 181, 0.4);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 20px 10px;
+  }
+  
+  .order-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .order-price {
+    width: 100%;
+    text-align: left;
+    margin-top: 10px;
+  }
+  
+  .account-box .row {
+    grid-template-columns: 1fr;
+  }
+  
+  .order-thumb {
+    width: 80px;
+    height: 80px;
+  }
+}
+

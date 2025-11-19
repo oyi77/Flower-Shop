@@ -1,0 +1,18 @@
+{
+  "name": "fairy-garden-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Fairy Garden florist e-commerce website",
+  "scripts": {
+    "start": "npm run env:generate && npx serve . -l ${PORT:-5500}",
+    "start:prod": "npm run env:generate && npx serve . -l ${PORT:-3000}",
+    "dev": "npm run env:generate && npx live-server --port=5500 --open=/index.html --watch=.",
+    "env:generate": "node scripts/generate-env.js",
+    "env:example": "cp .env.example .env"
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

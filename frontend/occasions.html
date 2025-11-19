@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1440">
+  <title>Occasions - Fairy Garden</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Metal&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/pages/occasions.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Core Scripts -->
+  <script src="/assets/js/core/scriptLoader.js"></script>
+  <script src="/assets/js/core/pageLoader.js"></script>
+  <script src="/assets/js/utils/navigation.js"></script>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <div id="header-container"></div>
+  <div id="auth-container"></div>
+
+  <!-- ===== MAIN SECTION ===== -->
+  <section class="occasion-page">
+    <div class="occasion-header">
+      <div>
+        <h2 id="category-title">Occasion Flowers</h2>
+        <p id="category-desc">Temukan bunga terbaik untuk momen spesial Anda 🌸</p>
+      </div>
+
+      <div class="sort-box">
+        <label for="sort">Sort By</label>
+        <select id="sort">
+          <option value="lowest">Lowest Price</option>
+          <option value="highest">Highest Price</option>
+          <option value="bestselling">Best Selling</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="product-grid" class="product-grid"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p><b>YOU CAN FIND US ON</b></p>
+    <p><i class="fa-brands fa-instagram"></i> @fairygarden &nbsp;&nbsp;
+      <i class="fa-regular fa-envelope"></i> fairygarden@gmail.com</p>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- Script Loader (must be first) -->
+  <script src="/assets/js/core/scriptLoader.js"></script>
+
+  <!-- API Integration Scripts (loaded via ScriptLoader to prevent duplicates) -->
+  <script>
+    // Prevent multiple executions
+    if (window.__SCRIPTS_LOADED__) {
+      console.warn('⚠️ Scripts already loading, skipping...');
+    } else {
+      window.__SCRIPTS_LOADED__ = true;
+      
+      const apiScripts = [
+        'assets/js/utils/storage.js',
+        'assets/js/env-loader.js',
+        'assets/js/config.js',
+        'assets/js/api/client.js',
+        'assets/js/utils/errorHandler.js',
+        'assets/js/services/authService.js',
+        'assets/js/services/productService.js',
+        'assets/js/services/cartService.js',
+        'assets/js/services/orderService.js',
+        'assets/js/services/categoryService.js',
+        'assets/js/services/paymentService.js',
+        'assets/js/services/adminService.js'
+      ];
+
+      // Wait for ScriptLoader to be ready, then load scripts
+      function loadScriptsSafely() {
+        if (window.ScriptLoader && typeof window.ScriptLoader.loadAll === 'function') {
+          // Use ScriptLoader (has duplicate prevention built-in)
+          window.ScriptLoader.loadAll(apiScripts).then(() => {
+            console.log('✅ All API scripts loaded');
+            // Load page-specific script after API scripts
+            setTimeout(() => {
+              if (!window.ScriptLoader.isLoaded('assets/js/pages/occasions.js')) {
+                window.ScriptLoader.load('assets/js/pages/occasions.js').catch(() => {
+                  // Fallback: load directly if ScriptLoader fails
+                  const script = document.createElement('script');
+                  script.src = 'assets/js/pages/occasions.js';
+                  document.head.appendChild(script);
+                });
+              }
+            }, 100);
+          }).catch(err => {
+            console.error('❌ Error loading scripts:', err);
+          });
+        } else {
+          // Fallback: load scripts with duplicate checking
+          console.warn('⚠️ ScriptLoader not available, using fallback with duplicate check');
+          
+          // Use global tracking if available
+          const globalLoaded = window.__GLOBAL_LOADED_SCRIPTS__ || new Set();
+          
+          apiScripts.forEach(src => {
+            // Check if script already exists in DOM or global tracking
+            const existing = document.querySelector(`script[src="${src}"]`);
+            if (existing || globalLoaded.has(src)) {
+              console.log(`⏭️  Skipping duplicate: ${src}`);
+              return;
+            }
+            
+            globalLoaded.add(src);
+            const script = document.createElement('script');
+            script.src = src;
+            script.async = false;
+            document.head.appendChild(script);
+          });
+          
+          // Load occasions.js after API scripts
+          setTimeout(() => {
+            const occasionsJsExists = document.querySelector('script[src="assets/js/pages/occasions.js"]');
+            if (!occasionsJsExists && !globalLoaded.has('assets/js/pages/occasions.js')) {
+              globalLoaded.add('assets/js/pages/occasions.js');
+              const script = document.createElement('script');
+              script.src = 'assets/js/pages/occasions.js';
+              script.onerror = () => console.error('❌ Failed to load occasions.js');
+              script.onload = () => console.log('✅ occasions.js loaded');
+              document.head.appendChild(script);
+            }
+          }, 200);
+        }
+      }
+
+      // Wait for ScriptLoader to initialize (max 2 seconds)
+      if (window.ScriptLoader) {
+        loadScriptsSafely();
+      } else {
+        // Poll for ScriptLoader (it should load quickly)
+        let attempts = 0;
+        const maxAttempts = 40; // 2 seconds max wait (40 * 50ms)
+        const checkInterval = setInterval(() => {
+          attempts++;
+          if (window.ScriptLoader || attempts >= maxAttempts) {
+            clearInterval(checkInterval);
+            loadScriptsSafely();
+          }
+        }, 50);
+      }
+    }
+  </script>
+  
+  <!-- Direct fallback: Load occasions.js directly if ScriptLoader fails -->
+  <script>
+    // Wait a bit, then check if occasions.js executed
+    setTimeout(() => {
+      if (!window.__OCCASIONS_JS_EXECUTED__) {
+        console.warn('⚠️ occasions.js not executed, loading directly...');
+        const script = document.createElement('script');
+        script.src = 'assets/js/pages/occasions.js';
+        script.onload = () => console.log('✅ occasions.js loaded directly');
+        script.onerror = () => console.error('❌ Failed to load occasions.js directly');
+        document.head.appendChild(script);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

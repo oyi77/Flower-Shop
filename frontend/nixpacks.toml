@@ -1,0 +1,19 @@
+[phases.setup]
+nixPkgs = ["nodejs-18_x"]
+
+[phases.install]
+cmds = [
+  "npm install --legacy-peer-deps --no-audit --no-fund"
+]
+
+[phases.build]
+cmds = [
+  "chmod +x railway-build.sh",
+  "./railway-build.sh",
+  "echo 'Build complete. Files ready for serving.'",
+  "ls -la | head -20",
+  "test -f env.json && echo 'env.json exists' || echo 'WARNING: env.json not found'"
+]
+
+[start]
+cmd = "npm run start:prod"

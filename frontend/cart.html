@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>Cart - Fairy Garden</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Jacquarda+Bastarda+9&family=Metal&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Core Scripts -->
+  <script src="/assets/js/core/scriptLoader.js"></script>
+  <script src="/assets/js/core/pageLoader.js"></script>
+  <script src="/assets/js/core/app.js"></script>
+
+  <!-- CART STYLE -->
+  <link rel="stylesheet" href="assets/css/pages/cart.css">
+</head>
+
+<body>
+
+  <!-- TEMPAT HEADER DAN MODAL -->
+  <div id="header-container"></div>
+  <div id="auth-container"></div>
+
+  <!-- CART CONTENT -->
+  <section class="cart-page">
+    <h2>Your Cart</h2>
+    <div class="cart-container">
+      <div class="cart-left">
+        <h3>Cart Items</h3>
+        <div class="cart-items"></div>
+      </div>
+
+      <div class="cart-right">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartTotal">Rp. 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span>Rp. 25.000</span>
+        </div>
+        <div class="summary-row">
+          <span>Handling & Service</span>
+          <span>Rp. 10.000</span>
+        </div>
+        <div class="summary-row total">
+          <span>TOTAL</span>
+          <span id="finalTotal">Rp. 35.000</span>
+      </div>
+        <textarea id="orderNote" placeholder="Tambahkan catatan pesanan (opsional)"></textarea>
+        <button class="btn-checkout">CHECKOUT</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>YOU CAN FIND US ON</b></p>
+    <p>
+      <i class="fa-brands fa-instagram"></i> @fairygarden &nbsp;&nbsp;
+      <i class="fa-regular fa-envelope"></i> fairygarden@gmail.com
+    </p>
+  </footer>
+
+    <!-- API Integration Scripts -->
+  <script src="assets/js/utils/storage.js"></script>
+  <script src="assets/js/env-loader.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api/client.js"></script>
+  <script src="assets/js/utils/errorHandler.js"></script>
+  <script src="assets/js/services/authService.js"></script>
+  <script src="assets/js/services/productService.js"></script>
+  <script src="assets/js/services/cartService.js"></script>
+  <script src="assets/js/services/orderService.js"></script>
+  <script src="assets/js/services/categoryService.js"></script>
+  <script src="assets/js/services/paymentService.js"></script>
+  <script src="assets/js/services/adminService.js"></script>
+  
+  <!-- Page Scripts -->
+  <script src="assets/js/pages/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>Product Detail - Fairy Garden</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Jacquarda+Bastarda+9&family=Metal&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/pages/product-detail.css">
+  
+  <!-- Core Scripts -->
+  <script src="/assets/js/core/scriptLoader.js"></script>
+  <script src="/assets/js/core/pageLoader.js"></script>
+  <script src="/assets/js/utils/navigation.js"></script>
+</head>
+
+<body>
+  <div id="header-container"></div>
+  <div id="auth-container"></div>
+  <!-- ===== PRODUCT DETAIL ===== -->
+  <section class="product-detail">
+    <div class="product-container">
+      <div class="product-image">
+        <img src="" alt="Product Image">
+      </div>
+
+      <div class="product-info">
+        <h2>Nama Bunga</h2>
+        <p class="price">Rp. xxx.xxx</p>
+        <p class="desc">Deskripsi singkat bunga.</p>
+
+        <details class="details-box" open>
+          <summary>PICK UP/DELIVERY DETAILS</summary>
+          <form class="delivery-form">
+            <div class="input-row">
+              <label>Delivery Option:</label>
+              <div class="radio-group">
+                <label><input type="radio" name="deliveryOption" value="Delivery" checked> Delivery</label>
+                <label><input type="radio" name="deliveryOption" value="Pick Up"> Pick Up</label>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <label>Delivery Date:</label>
+              <input type="date" name="deliveryDate">
+            </div>
+
+            <div class="input-row">
+              <label>Delivery Time:</label>
+              <input type="time" name="deliveryTime">
+            </div>
+
+            <div class="input-row">
+              <label>Sender Name:</label>
+              <input type="text" name="senderName">
+            </div>
+
+            <div class="input-row">
+              <label>Sender Phone:</label>
+              <input type="tel" name="senderPhone">
+            </div>
+          </form>
+        </details>
+
+        <details class="details-box">
+          <summary>MESSAGE ON CARD (TO BE PRINTED)</summary>
+          <form class="message-form">
+            <div class="input-row">
+              <label>From:</label>
+              <input type="text" name="msgFrom">
+            </div>
+            <div class="input-row">
+              <label>To:</label>
+              <input type="text" name="msgTo">
+            </div>
+            <div class="input-row">
+              <label>Message:</label>
+              <textarea name="msgText" rows="3"></textarea>
+            </div>
+          </form>
+        </details>
+
+        <button class="add-cart">ADD TO CART</button>
+        <p class="note">Please fill all the required fields.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED PRODUCTS ===== -->
+  <section class="related-products">
+    <h2 class="section-title">YOU MAY ALSO LIKE</h2>
+    <div class="related-grid" id="related-products"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p><b>YOU CAN FIND US ON</b></p>
+    <p><i class="fa-brands fa-instagram"></i> @fairygarden &nbsp;&nbsp;
+      <i class="fa-regular fa-envelope"></i> fairygarden@gmail.com</p>
+  </footer>
+
+  <div id="auth-container"></div> 
+
+  <!-- ===== PRODUCT DETAIL SCRIPT ===== -->
+  <script src="assets/js/pages/product-detail.js"></script>
+
+  <!-- ===== HEADER LOADER ===== -->
+<script>
+  fetch("/header.html")
+      .then(res => res.text())
+      .then(html => {
+        const container = document.getElementById("header-container");
+        container.innerHTML = html;
+      });
+</script>
+
+  <!-- ===== MODAL LOADER ===== -->
+  <script>
+     // 1. Muat modal-auth.html ke dalam <div> di atas
+     fetch("/modal-auth.html")
+      .then(res => res.text())
+      .then(html => {
+        const container = document.getElementById("auth-container");
+        container.innerHTML = html;
+
+        // 2. Eksekusi semua <script> yang ada di dalam file modal-auth.html
+        const scripts = container.querySelectorAll("script");
+        scripts.forEach(oldScript => {
+          const newScript = document.createElement("script");
+          if (oldScript.src) {
+           newScript.src = oldScript.src;
+          } else {
+            newScript.textContent = oldScript.textContent;
+          }
+          document.body.appendChild(newScript); // Menjalankan skrip modal
+        });
+        // ==============================================================
+        // 3. TAMBAHKAN LOGIKA KLIK ICON USER (SETELAH MODAL SIAP)
+        // ==============================================================
+        const userIcon = document.querySelector("header .fa-user")?.parentElement;
+        const loginModal = document.getElementById("loginModal"); // <-- Sekarang pasti ditemukan
+
+        if (userIcon && loginModal) {
+          userIcon.addEventListener("click", function (e) {
+          e.preventDefault();
+          const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+          if (isLoggedIn === "true") {
+            window.location.href = "profile.html";
+          } else {
+            loginModal.classList.add("show"); // <-- Buka modal
+          }
+          });
+        }
+      });
+  </script>
+
+  <!-- API Integration Scripts -->
+  <script src="assets/js/utils/storage.js"></script>
+  <script src="assets/js/env-loader.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api/client.js"></script>
+  <script src="assets/js/utils/errorHandler.js"></script>
+  <script src="assets/js/services/authService.js"></script>
+  <script src="assets/js/services/productService.js"></script>
+  <script src="assets/js/services/cartService.js"></script>
+  <script src="assets/js/services/orderService.js"></script>
+  <script src="assets/js/services/categoryService.js"></script>
+  <script src="assets/js/services/paymentService.js"></script>
+  <script src="assets/js/services/adminService.js"></script>
+  
+  <!-- Page Scripts -->
+</body>
+</html>

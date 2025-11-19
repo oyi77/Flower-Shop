@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fairy Garden</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Jacquarda+Bastarda+9&family=Metal&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/assets/css/spa.css">
+  
+  <!-- Core Scripts - Load First -->
+  <script src="/assets/js/core/scriptLoader.js"></script>
+  <script src="/assets/js/core/pageLoader.js"></script>
+  <script src="/assets/js/core/app.js"></script>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <div id="header-container"></div>
+  <div id="auth-container"></div>
+
+  <!-- ===== SPA PAGE CONTENT ===== -->
+  <div id="spa-transition-container">
+    <div id="spa-page-content">
+
+  <!-- Load HEADER + MODAL (Handled by PageLoader/Components - legacy script removed to prevent redirect loops) -->
+  <script>
+    // Header and Modal are now loaded via PageLoader which uses Components
+    // This prevents redirect loops with serve.json rewrite rules
+    console.log('📝 Header/Modal will be loaded by PageLoader');
+  </script>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="search-container">
+        <input type="text" id="homeSearchInput" name="query" placeholder="Search..." class="search-input" autocomplete="new-password" autocorrects="off" autocapitalize="off" spellcheck="false">
+        <button type="button" id="homeSearchBtn" class="search-icon" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMISES ===== -->
+  <section class="promises">
+    <h2 class="section-title">Our Promises</h2>
+    <div class="promises-grid">
+      <div class="promise">
+        <div class="circle">💐</div>
+        <p>Freshness Guaranteed</p>
+      </div>
+      <div class="promise">
+        <div class="circle">⏰</div>
+        <p>On-Time Delivery</p>
+      </div>
+      <div class="promise">
+        <div class="circle">🤍</div>
+        <p>Personal Touch in Every Bouquet</p>
+      </div>
+      <div class="promise">
+        <div class="circle">🌸</div>
+        <p>Satisfaction & Care</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POPULAR PRODUCTS ===== -->
+  <section class="popular">
+    <h2 class="section-title">Our Most Popular Bouquets</h2>
+    <div class="products-grid">
+      <div class="product-card"><a href="product-detail.html?id=rose-harmony"><img src="https://i.pinimg.com/1200x/68/a1/48/68a14894f37c6659176c61a20a57bb0d.jpg" alt="Rose Harmony"><b>Rose Harmony</b><div>Rp. 250.000</div></a></div>
+      <div class="product-card"><a href="product-detail.html?id=lily-blossom"><img src="https://i.pinimg.com/736x/99/e2/ab/99e2ab5199035c32e4a4b1f564e76d0c.jpg" alt="Lily Blossom"><b>Lily Blossom</b><div>Rp. 275.000</div></a></div>
+      <div class="product-card"><a href="product-detail.html?id=tulip-delight"><img src="https://i.pinimg.com/736x/bd/6a/ec/bd6aec14520f3b5763ac221063db719e.jpg" alt="Tulip Delight"><b>Tulip Delight</b><div>Rp. 300.000</div></a></div>
+      <div class="product-card"><a href="product-detail.html?id=peony-grace"><img src="https://i.pinimg.com/736x/84/86/2b/84862b87ef673479e8487f2dd549c75e.jpg" alt="Peony Grace"><b>Peony Grace</b><div>Rp. 285.000</div></a></div>
+      <div class="product-card"><a href="product-detail.html?id=sunflower-joy"><img src="https://i.pinimg.com/1200x/93/ab/8c/93ab8c4747d23016d3b6cbc1194c0a63.jpg" alt="Sunflower Joy"><b>Sunflower Joy</b><div>Rp. 260.000</div></a></div>
+      <div class="product-card"><a href="product-detail.html?id=daisy-charm"><img src="https://i.pinimg.com/736x/1e/df/fb/1edffbba617cbfe9c3576aead8e823ee.jpg" alt="Daisy Charm"><b>Daisy Charm</b><div>Rp. 230.000</div></a></div>
+      <div class="product-card"><a href="product-detail.html?id=orchid-dream"><img src="https://i.pinimg.com/1200x/14/2f/b2/142fb23313806b79364dd24c19447b8a.jpg" alt="Orchid Dream"><b>Orchid Dream</b><div>Rp. 350.000</div></a></div>
+      <div class="product-card"><a href="product-detail.html?id=carnation-bliss"><img src="https://i.pinimg.com/1200x/9e/71/1e/9e711e33e43ad8a805459c941bd8ff01.jpg" alt="Carnation Bliss"><b>Carnation Bliss</b><div>Rp. 240.000</div></a></div>
+    </div>
+    <a href="viewall.html" class="btn">View All Products</a>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p><b>YOU CAN FIND US ON</b></p>
+    <p><i class="fa-brands fa-instagram"></i> @fairygarden &nbsp;&nbsp;
+       <i class="fa-regular fa-envelope"></i> fairygarden@gmail.com</p>
+  </footer>
+
+  <!-- ===== LOGIN, SIGNUP, FORGOT MODALS ==== --> 
+  <!-- ========== LOGIN MODAL ========== -->
+  <div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2 class="login-title">Log In</h2>
+    <label>Email</label>
+    <input type="email" id="loginEmail" placeholder="email@gmail.com">
+    <label>Password</label>
+    <input type="password" id="loginPassword" placeholder="Masukkan Password">
+    <button class="login-btn">LOG IN</button>
+
+      <div class="login-footer">
+        <a href="#" class="forgot">Lupa Sandi?</a>
+        <p>Belum Memiliki Akun? <a href="#" class="signup-link">Sign Up Di Sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FORGOT PASSWORD MODAL ========== -->
+  <div id="forgotModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="login-title">Ubah Sandi</h2>
+      <p class="forgot-desc">Kami akan mengirim email untuk ubah sandi.</p>
+      <label>Email</label>
+      <input type="email" placeholder="email@gmail.com">
+      <button class="login-btn">KIRIM</button>
+      <button class="cancel-btn">BATAL</button>
+
+      <div class="login-footer">
+        <p>Belum Memiliki Akun? <a href="#" class="signup-link">Sign Up Di Sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SIGN UP MODAL ========== -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="login-title">Sign Up</h2>
+
+      <form class="signup-form" id="signupForm">
+  <div class="name-row">
+    <div class="input-group">
+      <label>Nama Depan</label>
+      <input type="text" id="firstName" placeholder="Masukkan Nama Depan Anda" required>
+    </div>
+    <div class="input-group">
+      <label>Nama Belakang</label>
+      <input type="text" id="lastName" placeholder="Masukkan Nama Belakang Anda" required>
+    </div>
+  </div>
+
+  <label>Phone Number</label>
+  <input type="text" id="phone" placeholder="Nomor Telepon" required>
+
+  <label>Email</label>
+  <input type="email" id="email" placeholder="email@gmail.com" required>
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Masukkan Password" required>
+
+  <button class="login-btn" type="submit">CREATE ACCOUNT</button>
+</form>
+
+      <div class="login-footer">
+        <p>Sudah Punya Akun? <a href="#" class="login-link">Log In Di Sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- Immediate cleanup to prevent duplicates -->
+  <script>
+    // Run immediately to catch duplicates early
+    (function() {
+      let cleanupExecuted = false;
+      
+      function cleanupDuplicates() {
+        // Prevent multiple executions
+        if (cleanupExecuted) return;
+        cleanupExecuted = true;
+        
+        // Remove duplicate heroes (but keep first one)
+        const heroes = document.querySelectorAll('section.hero');
+        if (heroes.length > 1) {
+          console.warn(`⚠️ Found ${heroes.length} hero sections, removing duplicates`);
+          for (let i = 1; i < heroes.length; i++) {
+            heroes[i].remove();
+          }
+        }
+        
+        // Remove duplicate product sections (but keep first one)
+        const productSections = document.querySelectorAll('section.popular');
+        if (productSections.length > 1) {
+          console.warn(`⚠️ Found ${productSections.length} product sections, removing duplicates`);
+          for (let i = 1; i < productSections.length; i++) {
+            productSections[i].remove();
+          }
+        }
+        
+        // Remove duplicate footers (but keep first one)
+        const footers = document.querySelectorAll('footer');
+        if (footers.length > 1) {
+          console.warn(`⚠️ Found ${footers.length} footers, removing duplicates`);
+          for (let i = 1; i < footers.length; i++) {
+            footers[i].remove();
+          }
+        }
+        
+        // Remove duplicate promises sections (but keep first one)
+        const promisesSections = document.querySelectorAll('section.promises');
+        if (promisesSections.length > 1) {
+          console.warn(`⚠️ Found ${promisesSections.length} promises sections, removing duplicates`);
+          for (let i = 1; i < promisesSections.length; i++) {
+            promisesSections[i].remove();
+          }
+        }
+      }
+      
+      // Run after DOM is ready and header is loaded
+      function runCleanup() {
+        // Wait a bit for header to load
+        setTimeout(() => {
+          cleanupDuplicates();
+        }, 200);
+      }
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runCleanup, { once: true });
+      } else {
+        runCleanup();
+      }
+    })();
+  </script>
+  
+  <!-- Script Loader (must be first) -->
+  <script src="/assets/js/core/scriptLoader.js"></script>
+  
+  <!-- API Integration Scripts (loaded via ScriptLoader to prevent duplicates) -->
+  <script>
+    // Prevent multiple executions
+    if (window.__SCRIPTS_LOADED__) {
+      console.warn('⚠️ Scripts already loading, skipping...');
+    } else {
+      window.__SCRIPTS_LOADED__ = true;
+      
+      const apiScripts = [
+        'assets/js/utils/storage.js',
+        'assets/js/env-loader.js',
+        'assets/js/config.js',
+        'assets/js/api/client.js',
+        'assets/js/utils/errorHandler.js',
+        'assets/js/services/authService.js',
+        'assets/js/services/productService.js',
+        'assets/js/services/cartService.js',
+        'assets/js/services/orderService.js',
+        'assets/js/services/categoryService.js',
+        'assets/js/services/paymentService.js',
+        'assets/js/services/adminService.js'
+      ];
+
+      // Wait for ScriptLoader to be ready, then load scripts
+      function loadScriptsSafely() {
+        if (window.ScriptLoader && typeof window.ScriptLoader.loadAll === 'function') {
+          // Use ScriptLoader (has duplicate prevention built-in)
+          window.ScriptLoader.loadAll(apiScripts).then(() => {
+            console.log('✅ All API scripts loaded');
+            // Load page-specific script after API scripts
+            if (!window.ScriptLoader.isLoaded('assets/js/pages/script.js')) {
+              window.ScriptLoader.load('assets/js/pages/script.js');
+            }
+          }).catch(err => {
+            console.error('❌ Error loading scripts:', err);
+          });
+        } else {
+          // Fallback: load scripts with duplicate checking
+          console.warn('⚠️ ScriptLoader not available, using fallback with duplicate check');
+          
+          // Use global tracking if available
+          const globalLoaded = window.__GLOBAL_LOADED_SCRIPTS__ || new Set();
+          
+          apiScripts.forEach(src => {
+            // Check if script already exists in DOM or global tracking
+            const existing = document.querySelector(`script[src="${src}"]`);
+            if (existing || globalLoaded.has(src)) {
+              console.log(`⏭️  Skipping duplicate: ${src}`);
+              return;
+            }
+            
+            globalLoaded.add(src);
+            const script = document.createElement('script');
+            script.src = src;
+            script.async = false;
+            document.head.appendChild(script);
+          });
+          
+          // Load script.js after API scripts
+          const scriptJsExists = document.querySelector('script[src="assets/js/pages/script.js"]');
+          if (!scriptJsExists && !globalLoaded.has('assets/js/pages/script.js')) {
+            globalLoaded.add('assets/js/pages/script.js');
+            const script = document.createElement('script');
+            script.src = 'assets/js/pages/script.js';
+            document.head.appendChild(script);
+          }
+        }
+      }
+
+      // Wait for ScriptLoader to initialize (max 2 seconds)
+      if (window.ScriptLoader) {
+        loadScriptsSafely();
+      } else {
+        // Poll for ScriptLoader (it should load quickly)
+        let attempts = 0;
+        const maxAttempts = 40; // 2 seconds max wait (40 * 50ms)
+        const checkInterval = setInterval(() => {
+          attempts++;
+          if (window.ScriptLoader || attempts >= maxAttempts) {
+            clearInterval(checkInterval);
+            loadScriptsSafely();
+          }
+        }, 50);
+      }
+    }
+  </script>
+  <script>
+    // Prevent multiple executions with guard
+    if (!window.__HOME_SEARCH_INIT__) {
+      window.__HOME_SEARCH_INIT__ = true;
+      
+      // Simple, direct search handler - no cloning, no delegation complexity
+      function setupSearchHandler() {
+        // Wait for elements to be ready
+        function attachSearchHandlers() {
+          const input = document.getElementById('homeSearchInput');
+          const btn = document.getElementById('homeSearchBtn');
+          
+          if (!input || !btn) {
+            console.warn('⚠️ Search elements not ready, retrying...');
+            setTimeout(attachSearchHandlers, 100);
+            return;
+          }
+          
+          // Remove any existing listeners by replacing elements
+          if (input.dataset.searchInitialized === 'true') {
+            console.log('⏭️  Search already initialized');
+            return;
+          }
+          
+          // Mark as initialized
+          input.dataset.searchInitialized = 'true';
+          btn.dataset.searchInitialized = 'true';
+          
+          // Simple click handler - always read from DOM
+          btn.onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Always get fresh reference to input element
+            const currentInput = document.getElementById('homeSearchInput');
+            if (!currentInput) {
+              console.error('❌ Search input not found');
+              return;
+            }
+            
+            const keyword = currentInput.value.trim();
+            console.log('🔍 Button clicked');
+            console.log('🔍 Input element:', currentInput);
+            console.log('🔍 Input.value (raw):', currentInput.value);
+            console.log('🔍 Input.value (trimmed):', keyword);
+            console.log('🔍 Input.value length:', keyword.length);
+            
+            if (keyword && keyword.length > 0) {
+              const encodedKeyword = encodeURIComponent(keyword);
+              const newUrl = `/search.html?q=${encodedKeyword}`;
+              console.log('🔍 Navigating to:', newUrl);
+              window.location.href = newUrl;
+            } else {
+              console.warn('⚠️ Empty keyword');
+              currentInput.focus();
+              currentInput.select();
+              if (window.toast) {
+                window.toast.warning('Please enter a search term');
+              }
+            }
+          };
+          
+          // Simple Enter key handler - always read from DOM
+          input.onkeypress = function(e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              
+              // Always get fresh reference to input element
+              const currentInput = document.getElementById('homeSearchInput');
+              if (!currentInput) {
+                console.error('❌ Search input not found');
+                return;
+              }
+              
+              const keyword = currentInput.value.trim();
+              console.log('🔍 Enter pressed');
+              console.log('🔍 Input.value (raw):', currentInput.value);
+              console.log('🔍 Input.value (trimmed):', keyword);
+              console.log('🔍 Input.value length:', keyword.length);
+              
+              if (keyword && keyword.length > 0) {
+                const encodedKeyword = encodeURIComponent(keyword);
+                const newUrl = `/search.html?q=${encodedKeyword}`;
+                console.log('🔍 Navigating to:', newUrl);
+                window.location.href = newUrl;
+              } else {
+                console.warn('⚠️ Empty keyword');
+                currentInput.focus();
+                currentInput.select();
+                if (window.toast) {
+                window.toast.warning('Please enter a search term');
+              }
+              }
+            }
+          };
+          
+          // Track input changes
+          input.oninput = function(e) {
+            console.log('🔍 Input changed:', `"${e.target.value}"`);
+          };
+          
+          console.log('✅ Search handlers attached directly');
+        }
+        
+        attachSearchHandlers();
+      }
+      
+      function initSearch() {
+        // Find all hero sections to ensure we're working with the correct one
+        const heroes = document.querySelectorAll('section.hero');
+        if (heroes.length > 1) {
+          console.warn(`⚠️ Found ${heroes.length} hero sections, removing duplicates`);
+          // Keep only the first one
+          for (let i = 1; i < heroes.length; i++) {
+            heroes[i].remove();
+          }
+        }
+        
+        // Setup simple search handler
+        setupSearchHandler();
+        console.log('✅ Search initialization complete');
+      }
+      
+      // Wait for DOM and hero section to be ready
+      if (document.readyState === 'loading') {
+        document.addEventListener("DOMContentLoaded", () => {
+          setTimeout(initSearch, 200); // Wait a bit for hero section to load
+        }, { once: true });
+      } else {
+        setTimeout(initSearch, 200);
+      }
+    }
+  </script>
+  <script>
+    // Prevent multiple executions with guard
+    if (!window.__HOME_PRODUCTS_INIT__) {
+      window.__HOME_PRODUCTS_INIT__ = true;
+      document.addEventListener("DOMContentLoaded", () => {
+        // Only run on homepage (index.html)
+        if (!window.location.pathname.includes('index.html') && window.location.pathname !== '/') {
+          return;
+        }
+        
+        // Ambil elemen grid - use correct selector
+        const grid = document.querySelector(".products-grid");
+        if (!grid || grid.dataset.rendered === 'true') {
+          console.log("Products grid not found or already rendered");
+          return;
+        }
+        
+        grid.dataset.rendered = 'true';
+
+        console.log("✅ Homepage: Loading products");
+
+        // Master list produk sebagai fallback
+        const defaultProducts = [
+          { id: "rose-harmony", name: "Rose Harmony", category: "Birthday", stock: 15, price: 250000, img: "https://i.pinimg.com/1200x/68/a1/48/68a14894f37c6659176c61a20a57bb0d.jpg", sold: 90 },
+          { id: "lily-blossom", name: "Lily Blossom", category: "Mother's Day", stock: 20, price: 275000, img: "https://i.pinimg.com/736x/99/e2/ab/99e2ab5199035c32e4a4b1f564e76d0c.jpg", sold: 100 },
+          { id: "tulip-delight", name: "Tulip Delight", category: "Graduation", stock: 12, price: 300000, img: "https://i.pinimg.com/736x/bd/6a/ec/bd6aec14520f3b5763ac221063db719e.jpg", sold: 60},
+          { id: "peony-grace", name: "Peony Grace", category: "Anniversary", stock: 18, price: 285000, img: "https://i.pinimg.com/736x/84/86/2b/84862b87ef673479e8487f2dd549c75e.jpg", sold: 110 },
+          { id: "sunflower-joy", name: "Sunflower Joy", category: "Birthday", stock: 25, price: 260000, img: "https://i.pinimg.com/1200x/93/ab/8c/93ab8c4747d23016d3b6cbc1194c0a63.jpg", sold: 80 },
+          { id: "daisy-charm", name: "Daisy Charm", category: "Birthday", stock: 30, price: 230000, img: "https://i.pinimg.com/736x/1e/df/fb/1edffbba617cbfe9c3576aead8e823ee.jpg", sold: 95 },
+          { id: "orchid-dream", name: "Orchid Dream", category: "Just Because", stock: 10, price: 350000, img: "https://i.pinimg.com/1200x/14/2f/b2/142fb23313806b79364dd24c19447b8a.jpg", sold: 30},
+          { id: "carnation-bliss", name: "Carnation Bliss", category: "Mother's Day", stock: 22, price: 240000, img: "https://i.pinimg.com/1200x/9e/71/1e/9e711e33e43ad8a805459c941bd8ff01.jpg", sold: 75 }
+        ];
+
+        // Try to get products from API if available, otherwise use localStorage or default
+        let allProducts = defaultProducts;
+        
+        if (typeof productService !== 'undefined') {
+          // Try API first
+          productService.getFeatured().then(apiProducts => {
+            if (apiProducts && Array.isArray(apiProducts) && apiProducts.length > 0) {
+              console.log("✅ Using API products");
+              renderProducts(apiProducts.slice(0, 8));
+              return;
+            }
+            // Fallback to localStorage/default
+            loadFromStorage();
+          }).catch(err => {
+            console.log("API not available, using localStorage/default");
+            loadFromStorage();
+          });
+        } else {
+          loadFromStorage();
+        }
+
+        function loadFromStorage() {
+          const productsFromStorage = JSON.parse(localStorage.getItem("products") || "[]");
+          allProducts = (productsFromStorage && productsFromStorage.length > 0) 
+        ? productsFromStorage 
+        : defaultProducts;
+          renderProducts(allProducts.slice(0, 8));
+        }
+
+        function renderProducts(products) {
+          grid.innerHTML = products.map(p => `
+          <div class="product-card">
+            <a href="product-detail.html?id=${p.id}">
+                <img src="${p.img || p.image_url}" alt="${p.name || p.nama}">
+                <b>${p.name || p.nama}</b>
+                <div>Rp. ${(p.price || p.harga || 0).toLocaleString("id-ID")}</div>
+            </a>
+          </div>
+        `).join("");
+          console.log(`✅ Rendered ${products.length} products on homepage`);
+        }
+      }, { once: true });
+    }
+  </script>
+  <script>
+    // Prevent duplicate sections (hero, footer, products)
+    if (!window.__DUPLICATE_CLEANUP__) {
+      window.__DUPLICATE_CLEANUP__ = true;
+      document.addEventListener("DOMContentLoaded", () => {
+        // Remove duplicate heroes
+        const heroes = document.querySelectorAll('section.hero');
+        if (heroes.length > 1) {
+          console.warn(`⚠️ Found ${heroes.length} hero sections, removing duplicates`);
+          for (let i = 1; i < heroes.length; i++) {
+            heroes[i].remove();
+          }
+        }
+        
+        // Remove duplicate product sections
+        const productSections = document.querySelectorAll('section.popular');
+        if (productSections.length > 1) {
+          console.warn(`⚠️ Found ${productSections.length} product sections, removing duplicates`);
+          for (let i = 1; i < productSections.length; i++) {
+            productSections[i].remove();
+          }
+        }
+        
+        // Remove duplicate footers
+        const footers = document.querySelectorAll('footer');
+        if (footers.length > 1) {
+          console.warn(`⚠️ Found ${footers.length} footers, removing duplicates`);
+          for (let i = 1; i < footers.length; i++) {
+            footers[i].remove();
+          }
+        }
+        
+        // Remove duplicate promises sections
+        const promisesSections = document.querySelectorAll('section.promises');
+        if (promisesSections.length > 1) {
+          console.warn(`⚠️ Found ${promisesSections.length} promises sections, removing duplicates`);
+          for (let i = 1; i < promisesSections.length; i++) {
+            promisesSections[i].remove();
+          }
+        }
+      }, { once: true });
+    }
+  </script>
+    </div>
+  </div>
+</body>
+</html>
